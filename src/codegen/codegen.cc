@@ -44,7 +44,7 @@ auto is_validation_subschema(
   using Type = sourcemeta::core::SchemaKeywordType;
   if (walker_result.type == Type::ApplicatorValueTraverseAnyPropertyKey ||
       walker_result.type == Type::ApplicatorValueTraverseAnyItem ||
-      walker_result.type == Type::ApplicatorValueInPlaceNegate) {
+      keyword_token.to_property() == "not") {
     return true;
   }
 
@@ -78,10 +78,7 @@ auto enclosing_subschema(const Subschemas &subschemas,
 /// one of these: the only negation that generates anything at all is the one a
 /// node nothing satisfies is written as, and what that node generates names
 /// nothing of the subschema it negates
-auto edge_only_validates(const sourcemeta::core::SchemaFrame &frame,
-                         const sourcemeta::core::SchemaWalker &walker,
-                         const sourcemeta::core::SchemaResolver &resolver,
-                         const sourcemeta::core::SchemaFrame::Location &parent,
+auto edge_only_validates(const sourcemeta::core::SchemaFrame::Location &parent,
                          const sourcemeta::core::SchemaFrame::Location &child)
     -> bool {
   const auto &token{child.pointer.at(parent.pointer.size())};
@@ -89,16 +86,9 @@ auto edge_only_validates(const sourcemeta::core::SchemaFrame &frame,
     return false;
   }
 
-  const auto &vocabularies{frame.vocabularies(parent, resolver)};
-  using Type = sourcemeta::core::SchemaKeywordType;
-  switch (walker(token.to_property(), vocabularies).type) {
-    case Type::ApplicatorValueTraverseAnyItem:
-    case Type::ApplicatorValueTraverseAnyPropertyKey:
-    case Type::ApplicatorValueInPlaceNegate:
-      return true;
-    default:
-      return false;
-  }
+  const auto &keyword{token.to_property()};
+  return keyword == "contains" || keyword == "propertyNames" ||
+         keyword == "not";
 }
 
 /// Whether the keyword leading from one subschema to another reserves a place
@@ -146,8 +136,7 @@ auto edges(const sourcemeta::core::SchemaFrame &frame,
     if (node != nullptr) {
       result.emplace(subschema.pointer,
                      Edge{.node = node->pointer,
-                          .validates = edge_only_validates(
-                              frame, walker, resolver, *node, subschema),
+                          .validates = edge_only_validates(*node, subschema),
                           .reserved = edge_reserves_place(
                               frame, walker, resolver, *node, subschema)});
     }
