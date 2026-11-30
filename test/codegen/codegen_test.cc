@@ -944,3 +944,34 @@ TEST(nested_form_root_contained_by_itself_generates) {
   EXPECT_IR_ARRAY(result, ir_index_of(result, ""), "", "/items");
   EXPECT_IR_NOTHING(result, "/contains");
 }
+
+TEST(nested_form_root_referencing_a_deep_subschema_generates) {
+  const sourcemeta::core::JSON schema{sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "allOf": [ { "$ref": "#/definitions/container/properties/value" } ],
+    "definitions": {
+      "container": {
+        "type": "object",
+        "properties": { "value": { "type": "string" } }
+      }
+    }
+  })JSON")};
+
+  // A dialect with no graph form can be written with a wrapper around a lone
+  // reference by hand, so the keywords a document holds do not say which form
+  // it is in. What a reference names in such a document sits wherever the
+  // document put it rather than beside the entries of a graph, and the type it
+  // stands for is declared all the same
+  const auto result{sourcemeta::blaze::compile(
+      schema, sourcemeta::core::schema_walker,
+      sourcemeta::core::schema_resolver, sourcemeta::blaze::default_compiler)};
+
+  using namespace sourcemeta::blaze;
+
+  EXPECT_IR_SCALAR(
+      result, ir_index_of(result, "/definitions/container/properties/value"),
+      String, "/definitions/container/properties/value");
+  EXPECT_IR_REFERENCE(result, ir_index_of(result, "/allOf/0"), "/allOf/0",
+                      "/definitions/container/properties/value");
+  EXPECT_IR_REFERENCE(result, ir_index_of(result, ""), "", "/allOf/0");
+}
