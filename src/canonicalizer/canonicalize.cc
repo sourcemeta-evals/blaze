@@ -513,8 +513,11 @@ auto draft6_profile() -> const Profile & {
       .singles = {"additionalProperties", "additionalItems", "not", "contains",
                   "propertyNames"},
       .branches = {"items", "allOf", "anyOf", "oneOf"},
+      // Dropping a repeat of `oneOf` would change what matches, as two
+      // identical branches never match and one always can, while a choice
+      // that holds one branch asks for no more than that branch
       .unique_branches = {"allOf", "anyOf"},
-      .collapsible_branches = {"allOf", "anyOf"},
+      .collapsible_branches = {"allOf", "anyOf", "oneOf"},
       .property_marker = false,
       .boolean_nodes = true,
       .tautology = sourcemeta::core::JSON{true}};
@@ -1236,15 +1239,24 @@ auto lift_subschemas(sourcemeta::core::JSON &schema,
           }
         }
 
-        const auto collapses{result.size() == 1 && body.size() == 1 &&
-                             profile->collapsible_branches.contains(keyword)};
         body.assign(keyword, std::move(result));
+      }
 
-        if (collapses) {
-          auto only{body.at(keyword).at(0)};
-          body.into(std::move(only));
-          return;
+      // A keyword that offers a choice of one entry asks for no more than that
+      // entry, whether a repeat was dropped above or the document arrived with
+      // a single branch that nothing could merge away. The entry it names
+      // takes its place only where it stands alone, as a reference overrides
+      // whatever sits beside it
+      for (const auto &keyword : profile->collapsible_branches) {
+        const auto *entries{body.try_at(keyword)};
+        if (entries == nullptr || !entries->is_array() ||
+            entries->size() != 1 || body.size() != 1) {
+          continue;
         }
+
+        auto only{entries->at(0)};
+        body.into(std::move(only));
+        return;
       }
     }};
 
