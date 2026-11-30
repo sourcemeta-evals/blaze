@@ -681,8 +681,7 @@ auto reference_slots(const sourcemeta::core::JSON &body, const Profile &profile)
 auto lift_subschemas(sourcemeta::core::JSON &schema,
                      const sourcemeta::core::SchemaWalker &walker,
                      const sourcemeta::core::SchemaResolver &resolver,
-                     const std::string_view default_dialect,
-                     const std::string_view default_id) -> void {
+                     const std::string_view default_dialect) -> void {
   if (!schema.is_object()) {
     return;
   }
@@ -697,13 +696,14 @@ auto lift_subschemas(sourcemeta::core::JSON &schema,
   std::vector<std::pair<core::Pointer, std::size_t>> reference_targets;
 
   {
-    const core::SchemaFrame frame{core::SchemaFrame::Mode::References,
-                                  schema,
-                                  walker,
-                                  resolver,
-                                  default_dialect,
-                                  default_id,
-                                  core::SchemaFrame::IdentifierMode::Fallback};
+    // A name the caller offers alongside the document stands for the one the
+    // document declares, and by now there is none left to stand for: what the
+    // references name was settled while the identifiers were still there.
+    // Offering it again would name this document from the outside, and a
+    // reference that reaches for that name from within would come back here
+    // rather than go where it went before
+    const core::SchemaFrame frame{core::SchemaFrame::Mode::References, schema,
+                                  walker, resolver, default_dialect};
 
     // Every subschema has to land on the same spelling of the form, and on
     // one the form covers at all. Draft 3 and its hyper-schema share a
@@ -848,7 +848,7 @@ auto lift_subschemas(sourcemeta::core::JSON &schema,
       core::set(schema, pointer, profile->tautology);
     }
 
-    lift_subschemas(schema, walker, resolver, default_dialect, default_id);
+    lift_subschemas(schema, walker, resolver, default_dialect);
     return;
   }
 
@@ -1611,7 +1611,7 @@ auto canonicalize(sourcemeta::core::JSON &schema,
 
   // Lifting comes last: it depends on the identifiers being gone, since a
   // subschema cannot be moved out of a scope that still sets a base URI
-  lift_subschemas(schema, walker, resolver, default_dialect, default_id);
+  lift_subschemas(schema, walker, resolver, default_dialect);
 }
 
 } // namespace sourcemeta::blaze
