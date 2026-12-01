@@ -521,6 +521,45 @@ TEST(draft6_graph_form_generates) {
   EXPECT_IR_REFERENCE(result, ir_index_of(result, ""), "", "/allOf/0");
 }
 
+TEST(draft6_graph_form_negation_of_a_derived_impossible_entry_generates) {
+  const sourcemeta::core::JSON derived{sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "not": {
+      "$schema": "http://json-schema.org/draft-06/schema#",
+      "$id": "https://example.com/child",
+      "type": "integer",
+      "enum": [ "x" ]
+    }
+  })JSON")};
+
+  const sourcemeta::core::JSON spelled{sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "not": false
+  })JSON")};
+
+  // An entry asking for an integer among strings is one nothing satisfies, and
+  // the form says so by negating the schema every instance satisfies, as it
+  // does where a document spells such an entry `false`. Negating either is the
+  // schema every instance satisfies, so the two documents generate alike
+  const auto derived_result{sourcemeta::blaze::compile(
+      derived, sourcemeta::core::schema_walker,
+      sourcemeta::core::schema_resolver, sourcemeta::blaze::default_compiler)};
+
+  std::ostringstream derived_output;
+  sourcemeta::blaze::generate<sourcemeta::blaze::TypeScript>(derived_output,
+                                                             derived_result);
+
+  const auto spelled_result{sourcemeta::blaze::compile(
+      spelled, sourcemeta::core::schema_walker,
+      sourcemeta::core::schema_resolver, sourcemeta::blaze::default_compiler)};
+
+  std::ostringstream spelled_output;
+  sourcemeta::blaze::generate<sourcemeta::blaze::TypeScript>(spelled_output,
+                                                             spelled_result);
+
+  EXPECT_EQ(derived_output.str(), spelled_output.str());
+}
+
 TEST(draft6_graph_form_negation_of_everything_is_impossible) {
   const sourcemeta::core::JSON schema{sourcemeta::core::parse_json(R"JSON({
     "$schema": "http://json-schema.org/draft-06/schema#",
