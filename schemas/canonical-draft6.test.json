@@ -10490,6 +10490,611 @@
           }
         }
       }
+    },
+    {
+      "description": "An entry describing an object, with every subschema an edge",
+      "valid": true,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "patternProperties": {
+              "^x-": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/1"
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/1"
+            },
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "An entry describing an array, with every subschema an edge",
+      "valid": true,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/1"
+            },
+            "contains": {
+              "$ref": "#/definitions/1"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "An entry describing a tuple, with every subschema an edge",
+      "valid": true,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": [
+              {
+                "$ref": "#/definitions/1"
+              }
+            ],
+            "additionalItems": {
+              "$ref": "#/definitions/1"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "An entry negating an edge",
+      "valid": true,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "not": {
+              "$ref": "#/definitions/1"
+            }
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`properties` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": true
+            },
+            "patternProperties": {
+              "^x-": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/1"
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/1"
+            },
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`properties` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": false
+            },
+            "patternProperties": {
+              "^x-": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/1"
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/1"
+            },
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`patternProperties` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/1"
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/1"
+            },
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`patternProperties` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "patternProperties": {
+              "^x-": false
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/1"
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/1"
+            },
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`additionalProperties` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "patternProperties": {
+              "^x-": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/1"
+            },
+            "additionalProperties": true,
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`additionalProperties` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "patternProperties": {
+              "^x-": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/1"
+            },
+            "additionalProperties": false,
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`propertyNames` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "patternProperties": {
+              "^x-": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "propertyNames": true,
+            "additionalProperties": {
+              "$ref": "#/definitions/1"
+            },
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`propertyNames` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "patternProperties": {
+              "^x-": {
+                "$ref": "#/definitions/1"
+              }
+            },
+            "propertyNames": false,
+            "additionalProperties": {
+              "$ref": "#/definitions/1"
+            },
+            "minProperties": 0
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`items` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": true,
+            "contains": {
+              "$ref": "#/definitions/1"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`items` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": false,
+            "contains": {
+              "$ref": "#/definitions/1"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`contains` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/1"
+            },
+            "contains": true,
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`contains` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/1"
+            },
+            "contains": false,
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`items` of a tuple holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": [ true ],
+            "additionalItems": {
+              "$ref": "#/definitions/1"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`items` of a tuple holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": [ false ],
+            "additionalItems": {
+              "$ref": "#/definitions/1"
+            },
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`additionalItems` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": [
+              {
+                "$ref": "#/definitions/1"
+              }
+            ],
+            "additionalItems": true,
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`additionalItems` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "type": "array",
+            "items": [
+              {
+                "$ref": "#/definitions/1"
+              }
+            ],
+            "additionalItems": false,
+            "minItems": 0,
+            "uniqueItems": false
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`not` holding `true` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "not": true
+          },
+          "1": true
+        }
+      }
+    },
+    {
+      "description": "`not` holding `false` rather than an edge",
+      "valid": false,
+      "data": {
+        "$schema": "http://json-schema.org/draft-06/schema#",
+        "allOf": [
+          {
+            "$ref": "#/definitions/0"
+          }
+        ],
+        "definitions": {
+          "0": {
+            "not": false
+          },
+          "1": true
+        }
+      }
     }
   ]
 }
