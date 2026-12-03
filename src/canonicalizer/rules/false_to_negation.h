@@ -22,8 +22,8 @@ public:
   }
 
   auto transform(sourcemeta::core::JSON &schema) const -> void override {
-      auto result{sourcemeta::core::JSON::make_object()};
-      result.assign("not", sourcemeta::core::JSON{true});  // the schema every instance satisfies, negated
-      schema.into(std::move(result));
+    auto result{sourcemeta::core::JSON::make_object()};
+    result.assign("not", sourcemeta::core::JSON{true});
+    schema.into(std::move(result));
   }
 };

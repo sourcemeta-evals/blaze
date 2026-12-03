@@ -510,9 +510,10 @@ auto draft6_profile() -> const Profile & {
   static const Profile PROFILE{
       .wrapper = "allOf",
       .mappings = {"properties", "patternProperties", "dependencies"},
-      .singles = {"additionalProperties", "additionalItems", "not", "contains", "propertyNames"},
+      .singles = {"additionalProperties", "additionalItems", "not", "contains",
+                  "propertyNames"},
       .branches = {"items", "allOf", "anyOf", "oneOf"},
-      .unique_branches = {"allOf", "anyOf"},
+      .unique_branches = {"allOf", "anyOf", "oneOf"},
       .collapsible_branches = {"allOf", "anyOf"},
       .property_marker = false,
       .boolean_nodes = true,
