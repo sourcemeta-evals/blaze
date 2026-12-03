@@ -495,11 +495,12 @@ auto handle_anyof(const sourcemeta::core::JSON &schema,
                   const sourcemeta::core::SchemaVocabularies &,
                   const sourcemeta::core::SchemaResolver &,
                   const sourcemeta::core::JSON &subschema) -> CodegenIREntity {
-  ONLY_WHITELIST_KEYWORDS(
-      schema, subschema, location.pointer,
-      {"$schema", "$id", "$anchor", "$dynamicAnchor", "$defs", "$vocabulary",
-       "anyOf", "title", "description", "default", "deprecated", "readOnly",
-       "writeOnly", "examples", "unevaluatedProperties", "unevaluatedItems"});
+  ONLY_WHITELIST_KEYWORDS(schema, subschema, location.pointer,
+                          {"$schema", "$id", "$anchor", "$dynamicAnchor",
+                           "$defs", "definitions", "$vocabulary", "anyOf",
+                           "title", "description", "default", "deprecated",
+                           "readOnly", "writeOnly", "examples",
+                           "unevaluatedProperties", "unevaluatedItems"});
 
   const auto &any_of{subschema.at("anyOf")};
   if (!any_of.is_array() || any_of.empty()) {
@@ -545,11 +546,12 @@ auto handle_oneof(const sourcemeta::core::JSON &schema,
                   const sourcemeta::core::SchemaVocabularies &,
                   const sourcemeta::core::SchemaResolver &,
                   const sourcemeta::core::JSON &subschema) -> CodegenIREntity {
-  ONLY_WHITELIST_KEYWORDS(
-      schema, subschema, location.pointer,
-      {"$schema", "$id", "$anchor", "$dynamicAnchor", "$defs", "$vocabulary",
-       "oneOf", "title", "description", "default", "deprecated", "readOnly",
-       "writeOnly", "examples", "unevaluatedProperties", "unevaluatedItems"});
+  ONLY_WHITELIST_KEYWORDS(schema, subschema, location.pointer,
+                          {"$schema", "$id", "$anchor", "$dynamicAnchor",
+                           "$defs", "definitions", "$vocabulary", "oneOf",
+                           "title", "description", "default", "deprecated",
+                           "readOnly", "writeOnly", "examples",
+                           "unevaluatedProperties", "unevaluatedItems"});
 
   const auto &one_of{subschema.at("oneOf")};
   if (!one_of.is_array() || one_of.empty()) {
@@ -694,11 +696,12 @@ auto handle_allof(const sourcemeta::core::JSON &schema,
                   const sourcemeta::core::SchemaVocabularies &,
                   const sourcemeta::core::SchemaResolver &,
                   const sourcemeta::core::JSON &subschema) -> CodegenIREntity {
-  ONLY_WHITELIST_KEYWORDS(
-      schema, subschema, location.pointer,
-      {"$schema", "$id", "$anchor", "$dynamicAnchor", "$defs", "$vocabulary",
-       "allOf", "title", "description", "default", "deprecated", "readOnly",
-       "writeOnly", "examples", "unevaluatedProperties", "unevaluatedItems"});
+  ONLY_WHITELIST_KEYWORDS(schema, subschema, location.pointer,
+                          {"$schema", "$id", "$anchor", "$dynamicAnchor",
+                           "$defs", "definitions", "$vocabulary", "allOf",
+                           "title", "description", "default", "deprecated",
+                           "readOnly", "writeOnly", "examples",
+                           "unevaluatedProperties", "unevaluatedItems"});
 
   const auto &all_of{subschema.at("allOf")};
   if (!all_of.is_array() || all_of.empty()) {
