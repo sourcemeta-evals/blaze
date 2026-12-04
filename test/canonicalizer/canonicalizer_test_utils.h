@@ -33,6 +33,12 @@ static auto canonicalizer_test_resolver(std::string_view identifier)
         "https://json-schema.org/draft/2020-12/vocab/meta-data": true
       }
     })JSON");
+  } else if (identifier == "https://sourcemeta.com/json-schema.org/"
+                           "draft/2020-12/draft-06-vocabularies") {
+    return sourcemeta::core::parse_json(R"JSON({
+      "$id": "https://sourcemeta.com/json-schema.org/draft/2020-12/draft-06-vocabularies",
+      "$schema": "http://json-schema.org/draft-06/schema#"
+    })JSON");
   } else if (identifier == "https://example.com") {
     return sourcemeta::core::parse_json(R"JSON({
       "$id": "https://example.com",

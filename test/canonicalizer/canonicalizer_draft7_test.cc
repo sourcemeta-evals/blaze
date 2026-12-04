@@ -6615,3 +6615,205 @@ TEST(top_level_ref_with_siblings_in_the_draft_3_hyper_schema) {
     FAIL();
   }
 }
+
+// The dialect a document names is one of the things a reference at the top of
+// it overrides, and the dependency turns such a document down rather than read
+// one whose dialect declaration nobody may read. So the declaration stands
+// beside the reference on its own, with nothing else left in the document
+TEST(top_level_ref_with_the_dialect_as_the_only_sibling_in_draft_6) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#"
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
+
+// The other spelling that names the document a reference sits in says the same
+// of what stands beside it
+TEST(top_level_empty_ref_with_the_dialect_as_the_only_sibling_in_draft_6) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": ""
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
+
+// What the reference names makes no difference to what it overrides, so one
+// that leaves the document is turned down beside the two that stay in it
+TEST(
+    top_level_ref_out_of_the_document_with_the_dialect_as_the_only_sibling_in_draft_6) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "https://example.com"
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
+
+TEST(top_level_ref_with_the_dialect_as_the_only_sibling_in_draft_7) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$ref": "#"
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
+
+TEST(top_level_ref_with_the_dialect_as_the_only_sibling_in_draft_4) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "$ref": "#"
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
+
+TEST(top_level_ref_with_the_dialect_as_the_only_sibling_in_draft_3) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-03/schema#",
+    "$ref": "#"
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
+
+TEST(
+    top_level_ref_with_the_dialect_as_the_only_sibling_in_the_draft_6_hyper_schema) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "http://json-schema.org/draft-06/hyper-schema#",
+    "$ref": "#"
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
+
+// Which draft a document is written in follows from the vocabularies its
+// dialect resolves to rather than from the way the dialect's name is spelled,
+// so a dialect of its own that resolves to this one overrides what sits beside
+// a reference however much its name reads like a modern draft
+TEST(top_level_ref_with_siblings_under_a_custom_dialect_of_a_modern_name) {
+  auto document = sourcemeta::core::parse_json(R"JSON({
+    "$schema": "https://sourcemeta.com/json-schema.org/draft/2020-12/draft-06-vocabularies",
+    "$ref": "#/definitions/foo",
+    "title": "Standing beside the reference",
+    "definitions": {
+      "foo": { "type": "string" }
+    }
+  })JSON");
+
+  const auto original = document;
+
+  try {
+    sourcemeta::blaze::canonicalize(document, sourcemeta::core::schema_walker,
+                                    canonicalizer_test_resolver);
+    FAIL();
+  } catch (const sourcemeta::core::SchemaError &error) {
+    EXPECT_STREQ(error.what(),
+                 "Cannot canonicalise a JSON Schema Draft 7 or older with a "
+                 "top-level `$ref` (which overrides sibling keywords) without "
+                 "introducing undefined behavior");
+    EXPECT_EQ(document, original);
+  } catch (...) {
+    FAIL();
+  }
+}
