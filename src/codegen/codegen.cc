@@ -55,22 +55,40 @@ auto is_validation_subschema(
 using Subschemas = std::vector<
     std::reference_wrapper<const sourcemeta::core::SchemaFrame::Location>>;
 
-/// The innermost subschema a given one sits inside, or nothing when it is the
-/// document itself
-auto enclosing_subschema(const Subschemas &subschemas,
-                         const sourcemeta::core::WeakPointer &pointer)
-    -> const sourcemeta::core::SchemaFrame::Location * {
-  const sourcemeta::core::SchemaFrame::Location *result{nullptr};
+/// The subschemas of a document, by where each of them sits
+using SubschemaIndex = std::unordered_map<
+    sourcemeta::core::WeakPointer,
+    std::reference_wrapper<const sourcemeta::core::SchemaFrame::Location>,
+    sourcemeta::core::WeakPointer::Hasher,
+    sourcemeta::core::WeakPointer::Comparator>;
+
+auto index_subschemas(const Subschemas &subschemas) -> SubschemaIndex {
+  SubschemaIndex result;
+  result.reserve(subschemas.size());
   for (const auto &candidate : subschemas) {
-    const auto &other{candidate.get()};
-    if (pointer.size() > other.pointer.size() &&
-        pointer.starts_with(other.pointer) &&
-        (result == nullptr || other.pointer.size() > result->pointer.size())) {
-      result = &other;
-    }
+    result.emplace(candidate.get().pointer, candidate);
   }
 
   return result;
+}
+
+/// The innermost subschema a given one sits inside, or nothing when it is the
+/// document itself. Every place above the given one names where its enclosing
+/// subschema would sit, so the innermost of them that holds one is the first
+/// found on the way up
+auto enclosing_subschema(const SubschemaIndex &subschemas,
+                         const sourcemeta::core::WeakPointer &pointer)
+    -> const sourcemeta::core::SchemaFrame::Location * {
+  auto ancestor{pointer};
+  while (!ancestor.empty()) {
+    ancestor.pop_back();
+    const auto match{subschemas.find(ancestor)};
+    if (match != subschemas.cend()) {
+      return &match->second.get();
+    }
+  }
+
+  return nullptr;
 }
 
 /// Whether the keyword leading from one subschema to another says only what an
@@ -139,9 +157,11 @@ auto edges(const sourcemeta::core::SchemaFrame &frame,
            const sourcemeta::core::SchemaResolver &resolver,
            const Subschemas &subschemas) -> Edges {
   Edges result;
+  const auto subschemas_by_pointer{index_subschemas(subschemas)};
   for (const auto &candidate : subschemas) {
     const auto &subschema{candidate.get()};
-    const auto *node{enclosing_subschema(subschemas, subschema.pointer)};
+    const auto *node{
+        enclosing_subschema(subschemas_by_pointer, subschema.pointer)};
     if (node != nullptr) {
       result.emplace(subschema.pointer,
                      Edge{.validates = edge_only_validates(
