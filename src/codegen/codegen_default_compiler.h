@@ -66,23 +66,31 @@ auto boolean_verdict(const sourcemeta::core::JSON &schema,
 
   auto reference_pointer{pointer};
   reference_pointer.push_back("$ref");
-  const auto reference{
-      frame.reference(sourcemeta::core::SchemaReferenceType::Static,
-                      sourcemeta::core::to_weak_pointer(reference_pointer))};
-  if (!reference.has_value()) {
+  std::optional<sourcemeta::core::Pointer> target_pointer;
+  frame.for_each_reference(
+      [&frame, &reference_pointer, &target_pointer](
+          const sourcemeta::core::SchemaReferenceType type,
+          const sourcemeta::core::WeakPointer &origin,
+          const sourcemeta::core::SchemaFrame::Reference &reference) -> void {
+        if (type != sourcemeta::core::SchemaReferenceType::Static ||
+            sourcemeta::core::to_pointer(origin) != reference_pointer) {
+          return;
+        }
+
+        const auto target{frame.traverse(reference.destination)};
+        if (target.has_value()) {
+          target_pointer =
+              sourcemeta::core::to_pointer(target.value().get().pointer);
+        }
+      });
+
+  if (!target_pointer.has_value()) {
     return std::nullopt;
   }
 
-  const auto target{frame.traverse(reference.value().get().destination)};
-  if (!target.has_value()) {
-    return std::nullopt;
-  }
-
-  const auto target_pointer{
-      sourcemeta::core::to_pointer(target.value().get().pointer)};
   return boolean_verdict(schema, frame,
-                         sourcemeta::core::get(schema, target_pointer),
-                         target_pointer, depth + 1);
+                         sourcemeta::core::get(schema, target_pointer.value()),
+                         target_pointer.value(), depth + 1);
 }
 
 auto handle_impossible(const sourcemeta::core::JSON &,
